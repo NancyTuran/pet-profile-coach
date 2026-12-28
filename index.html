@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Profile Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f2ef;--card:#fff;--fg:#12343b;--mut:#4d6b70;--line:#c5dad6;--acc:#f5b400;--on:#12343b;--band:#12595a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2428;--card:#17343a;--fg:#e8f3f1;--mut:#a6c3c0;--line:#2e545a;--acc:#ffc52e;--band:#0b4042}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;margin:0}
+header{background:var(--band);color:#fff;padding:44px 20px 72px;text-align:center}header h1{font-size:clamp(34px,7vw,54px)}header p{max-width:46ch;margin:12px auto 0}
+main{max-width:720px;margin:-40px auto 0;padding:0 14px 40px}
+section{background:var(--card);border-radius:22px;padding:24px;margin-bottom:20px;border:1px solid var(--line)}
+#f{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.full{grid-column:1/-1}h2.full{margin-top:10px;font-size:22px}
+label{display:block;font-size:14px;font-weight:700;color:var(--mut)}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;font:inherit;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:12px}
+button{width:100%;padding:14px;margin-top:8px;font:700 18px Fredoka,system-ui,sans-serif;background:var(--acc);color:var(--on);border:0;border-radius:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{font-size:64px}.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--acc)}
+#s{text-align:center;border:3px dashed var(--band);position:relative}#s::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--band);margin:0 auto 12px}
+#s h2{font-size:34px}img{width:100%;max-height:380px;object-fit:cover;border-radius:16px;margin-top:14px}
+small{display:block;color:var(--mut)}footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 28px}[hidden]{display:none}
+
+body{min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23ffffff' fill-opacity='.09'%3E%3Cg transform='translate(20 20) rotate(-20)'%3E%3Cellipse cx='20' cy='27' rx='11' ry='9'/%3E%3Ccircle cx='6' cy='14' r='5'/%3E%3Ccircle cx='15' cy='7' r='5'/%3E%3Ccircle cx='26' cy='7' r='5'/%3E%3Ccircle cx='35' cy='14' r='5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),linear-gradient(150deg,#0d4f57,#1b7a70 55%,#5b4b8a) fixed}
+header{background:none;padding:28px 16px 8px;text-align:left}
+.pets{display:flex;gap:10px;margin-bottom:18px}.pets span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:44px;border:4px solid var(--acc)}
+header h1{color:#fff}header p{margin:14px 0;font-size:18px}
+ol{padding:0;list-style-position:inside;font-weight:700}ol li{background:#ffffff1f;border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.wrap{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0 14px}
+main{max-width:none;margin:0;padding:0;min-width:0}
+section{box-shadow:0 18px 40px #00000040;border:0}#s{border:3px dashed var(--band)}
+h2.full{background:var(--bg);padding:10px 14px;border-radius:12px}
+footer{color:#fff;padding-top:12px}
+@media(min-width:920px){.wrap{grid-template-columns:360px minmax(0,1fr);align-items:start;gap:36px}header{position:sticky;top:0;padding-top:48px}main{padding-top:32px}}
+</style></head><body><div class="wrap"><header><div class="pets" aria-hidden="true"><span>🐶</span><span>🐱</span><span>🐾</span></div><h1>Pet Profile Coach</h1><p>Help a rescued pet get noticed. Check the profile, fix what is missing and make a sponsor card.</p><ol><li>Fill in the pet’s details</li><li>See the estimate and tips</li><li>Get a sponsor card</li></ol></header>
+<main>
+<section id="f"><h2 class="full">About the pet</h2>
+<label>Name<input id="name"></label>
+<label>Type<select id="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+<label>Breed<select id="Breed1"></select></label>
+<label>Age (months)<input id="Age" type="number" min="0" value="3"></label>
+<label>Gender<select id="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Group (mixed)</option></select></label>
+<label>Main colour<select id="Color1"></select></label>
+<label>Adult size<select id="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+<label>Fur length<select id="FurLength"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+<h2 class="full">Health and care</h2><label>Vaccinated<select id="Vaccinated" class="yn"></select></label>
+<label>Dewormed<select id="Dewormed" class="yn"></select></label>
+<label>Sterilized<select id="Sterilized" class="yn"></select></label>
+<label>Health<select id="Health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+<h2 class="full">Listing details</h2><label>State<select id="State"><option value="41326">Selangor</option><option value="41401">Kuala Lumpur</option><option value="41327">Penang</option><option value="41336">Johor</option><option value="0">Other</option></select></label>
+<label>Number of pets<input id="Quantity" type="number" min="1" value="1"></label>
+<label>Adoption fee (RM)<input id="Fee" type="number" min="0" value="0"></label>
+<label>Photos<input id="photos" type="file" accept="image/*" multiple></label>
+<label>Number of videos<input id="VideoAmt" type="number" min="0" value="0"></label>
+<label class="full">Description<textarea id="desc" rows="4"></textarea></label>
+<button id="go" class="full">Check my profile</button>
+</section>
+<section id="r" hidden>
+<div>Estimated chance of adoption within 30 days</div><div class="big" id="pct"></div><div class="bar"><i id="bar"></i></div>
+<small>An estimate from past listings, not a promise. It shows patterns, not causes. Never skip vaccination, deworming or sterilization to raise a score.</small>
+<h3>Coach tips</h3><ul id="tips"></ul>
+</section>
+<section id="s" hidden>
+<h2 id="title"></h2><img id="pic" alt="Pet photo" hidden><p id="about"></p>
+<label>Sponsor amount<select id="amt"><option>5</option><option>10</option><option>25</option></select></label>
+<button id="pay">Sponsor me (demo)</button><p id="thanks" role="status"></p>
+<p>Sponsorship can help with food, vaccination and vet care.</p><button id="share">Download or share this card</button><small>Simulated payment: no money is charged and no card details are asked.</small>
+</section>
+</main></div><footer>A student prototype. Payments are simulated.</footer><script>
+const M={"intercept":0.1074694805300998,"num":{"Age":{"mean":10.452077636230241,"scale":18.15518492140899,"weight":0.1140339510817222},"Quantity":{"mean":1.5760688321216567,"scale":1.472428149000669,"weight":-0.10623286160864191},"Fee":{"mean":21.259987994397385,"scale":78.41193258894727,"weight":-0.032892148750258},"VideoAmt":{"mean":0.05675982124991663,"scale":0.3461730051446104,"weight":-0.0063285798426115005},"PhotoAmt":{"mean":3.889214966984593,"scale":3.487693928875755,"weight":-0.0711865002298788},"HasName":{"mean":0.9156272927366104,"scale":0.2779459543372343,"weight":0.04080619038211124},"DescLength":{"mean":339.31307943707066,"scale":373.35294948876157,"weight":0.004134670095495443},"HasPhoto":{"mean":0.9772560528246516,"scale":0.14908608265774997,"weight":0.18174999561229144},"LogAge":{"mean":1.7849833803296156,"scale":1.0201052267736248,"weight":-0.40191180105402496},"LogDesc":{"mean":5.345952302611906,"scale":1.0822277101004438,"weight":0.06981295975020176},"IsBaby":{"mean":0.5303808443940505,"scale":0.4990761507965538,"weight":0.2572715786196588},"IsFree":{"mean":0.8445941439338358,"scale":0.36229114806534657,"weight":0.0693395671328782}},"cat":{"Type":{"1":0.25106538400895717,"2":-0.18934024034896713},"Breed1":{"20":0.1320605401397508,"26":-0.0014695710020069539,"39":-0.3665833683631639,"60":0.2599245631781558,"69":0.24984860692230948,"75":0.5055837365877883,"76":0.009570314690621915,"78":-0.3795279218683999,"103":0.18116111110088,"109":0.2392471847955133,"119":-0.09568678808777543,"128":-0.3542644288370007,"141":-0.206178763161978,"152":0.08724501423098902,"173":-0.04171121556062427,"178":0.33766147709177863,"179":0.5658098548573255,"182":0.4576679007035782,"189":0.2364446798394965,"195":0.27730843055423415,"205":0.5077273771854188,"206":0.27181342307897355,"207":0.11726949780843272,"213":-0.5821219481052481,"218":-0.6586968837404718,"241":-0.40063114830151614,"243":-0.40531639391351093,"247":0.2874884981641788,"251":0.4986000702809076,"252":0.04292828020682636,"254":-0.4277025664568706,"264":-0.09280095753560784,"265":-0.2482145836796339,"266":-0.2968371680238503,"276":0.06427539570377325,"283":-0.49188640803442074,"285":0.4231770886653768,"289":0.5513228236333243,"292":0.34385255207887655,"299":-0.18062260323569912,"300":-0.008148422521463895,"303":0.29243017242497077,"306":-0.258052708242902,"307":-1.1283386723763817,"0":-0.25390092921495433,"1":-0.25390092921495433,"3":-0.25390092921495433,"5":-0.25390092921495433,"7":-0.25390092921495433,"10":-0.25390092921495433,"11":-0.25390092921495433,"15":-0.25390092921495433,"16":-0.25390092921495433,"17":-0.25390092921495433,"18":-0.25390092921495433,"19":-0.25390092921495433,"21":-0.25390092921495433,"23":-0.25390092921495433,"24":-0.25390092921495433,"25":-0.25390092921495433,"31":-0.25390092921495433,"32":-0.25390092921495433,"42":-0.25390092921495433,"44":-0.25390092921495433,"49":-0.25390092921495433,"50":-0.25390092921495433,"56":-0.25390092921495433,"58":-0.25390092921495433,"61":-0.25390092921495433,"64":-0.25390092921495433,"65":-0.25390092921495433,"70":-0.25390092921495433,"71":-0.25390092921495433,"72":-0.25390092921495433,"81":-0.25390092921495433,"82":-0.25390092921495433,"83":-0.25390092921495433,"85":-0.25390092921495433,"88":-0.25390092921495433,"93":-0.25390092921495433,"97":-0.25390092921495433,"98":-0.25390092921495433,"99":-0.25390092921495433,"100":-0.25390092921495433,"102":-0.25390092921495433,"105":-0.25390092921495433,"108":-0.25390092921495433,"111":-0.25390092921495433,"114":-0.25390092921495433,"117":-0.25390092921495433,"122":-0.25390092921495433,"123":-0.25390092921495433,"125":-0.25390092921495433,"129":-0.25390092921495433,"130":-0.25390092921495433,"132":-0.25390092921495433,"139":-0.25390092921495433,"143":-0.25390092921495433,"145":-0.25390092921495433,"146":-0.25390092921495433,"147":-0.25390092921495433,"148":-0.25390092921495433,"150":-0.25390092921495433,"154":-0.25390092921495433,"155":-0.25390092921495433,"165":-0.25390092921495433,"167":-0.25390092921495433,"169":-0.25390092921495433,"176":-0.25390092921495433,"185":-0.25390092921495433,"187":-0.25390092921495433,"188":-0.25390092921495433,"190":-0.25390092921495433,"192":-0.25390092921495433,"197":-0.25390092921495433,"199":-0.25390092921495433,"200":-0.25390092921495433,"201":-0.25390092921495433,"202":-0.25390092921495433,"203":-0.25390092921495433,"204":-0.25390092921495433,"212":-0.25390092921495433,"214":-0.25390092921495433,"215":-0.25390092921495433,"217":-0.25390092921495433,"224":-0.25390092921495433,"227":-0.25390092921495433,"228":-0.25390092921495433,"231":-0.25390092921495433,"232":-0.25390092921495433,"233":-0.25390092921495433,"234":-0.25390092921495433,"237":-0.25390092921495433,"239":-0.25390092921495433,"240":-0.25390092921495433,"242":-0.25390092921495433,"244":-0.25390092921495433,"245":-0.25390092921495433,"246":-0.25390092921495433,"248":-0.25390092921495433,"249":-0.25390092921495433,"250":-0.25390092921495433,"253":-0.25390092921495433,"256":-0.25390092921495433,"257":-0.25390092921495433,"260":-0.25390092921495433,"262":-0.25390092921495433,"263":-0.25390092921495433,"267":-0.25390092921495433,"268":-0.25390092921495433,"269":-0.25390092921495433,"270":-0.25390092921495433,"271":-0.25390092921495433,"272":-0.25390092921495433,"273":-0.25390092921495433,"274":-0.25390092921495433,"277":-0.25390092921495433,"279":-0.25390092921495433,"280":-0.25390092921495433,"281":-0.25390092921495433,"282":-0.25390092921495433,"284":-0.25390092921495433,"286":-0.25390092921495433,"287":-0.25390092921495433,"288":-0.25390092921495433,"290":-0.25390092921495433,"293":-0.25390092921495433,"294":-0.25390092921495433,"295":-0.25390092921495433,"296":-0.25390092921495433,"297":-0.25390092921495433,"298":-0.25390092921495433,"301":-0.25390092921495433,"302":-0.25390092921495433,"304":-0.25390092921495433,"305":-0.25390092921495433},"Breed2":{"0":-0.1287391468788544,"78":-0.27665215938328874,"103":0.6235732859107755,"109":-0.14837223722297138,"128":0.019663842429804967,"141":0.06962151745010284,"179":0.4397919524230572,"189":1.0030706415478932,"195":0.33871847093915874,"205":0.08639368244490099,"213":-0.10460966504807928,"218":-0.31049491641343363,"243":-0.20634432253455343,"247":-0.18215185850894797,"254":-0.35756013013134197,"264":-0.6117357695429305,"265":-0.07385790733048102,"266":-0.07004845953218015,"276":0.07966007953950711,"283":-0.5269572473646368,"285":0.4217386651922018,"292":-0.07658008132445691,"299":0.030498647284131326,"303":0.32306896120558515,"306":0.3185865329907191,"307":-0.5631749715716626,"1":-0.05538226291001967,"2":-0.05538226291001967,"4":-0.05538226291001967,"5":-0.05538226291001967,"10":-0.05538226291001967,"14":-0.05538226291001967,"16":-0.05538226291001967,"17":-0.05538226291001967,"18":-0.05538226291001967,"19":-0.05538226291001967,"20":-0.05538226291001967,"21":-0.05538226291001967,"24":-0.05538226291001967,"25":-0.05538226291001967,"26":-0.05538226291001967,"36":-0.05538226291001967,"39":-0.05538226291001967,"40":-0.05538226291001967,"44":-0.05538226291001967,"49":-0.05538226291001967,"50":-0.05538226291001967,"58":-0.05538226291001967,"60":-0.05538226291001967,"65":-0.05538226291001967,"69":-0.05538226291001967,"70":-0.05538226291001967,"72":-0.05538226291001967,"75":-0.05538226291001967,"76":-0.05538226291001967,"83":-0.05538226291001967,"96":-0.05538226291001967,"98":-0.05538226291001967,"102":-0.05538226291001967,"104":-0.05538226291001967,"111":-0.05538226291001967,"115":-0.05538226291001967,"117":-0.05538226291001967,"119":-0.05538226291001967,"122":-0.05538226291001967,"129":-0.05538226291001967,"130":-0.05538226291001967,"146":-0.05538226291001967,"147":-0.05538226291001967,"150":-0.05538226291001967,"152":-0.05538226291001967,"155":-0.05538226291001967,"159":-0.05538226291001967,"167":-0.05538226291001967,"169":-0.05538226291001967,"173":-0.05538226291001967,"176":-0.05538226291001967,"178":-0.05538226291001967,"182":-0.05538226291001967,"187":-0.05538226291001967,"188":-0.05538226291001967,"190":-0.05538226291001967,"192":-0.05538226291001967,"200":-0.05538226291001967,"201":-0.05538226291001967,"202":-0.05538226291001967,"203":-0.05538226291001967,"204":-0.05538226291001967,"206":-0.05538226291001967,"207":-0.05538226291001967,"210":-0.05538226291001967,"212":-0.05538226291001967,"227":-0.05538226291001967,"228":-0.05538226291001967,"237":-0.05538226291001967,"239":-0.05538226291001967,"240":-0.05538226291001967,"241":-0.05538226291001967,"242":-0.05538226291001967,"245":-0.05538226291001967,"246":-0.05538226291001967,"248":-0.05538226291001967,"249":-0.05538226291001967,"250":-0.05538226291001967,"251":-0.05538226291001967,"252":-0.05538226291001967,"256":-0.05538226291001967,"257":-0.05538226291001967,"260":-0.05538226291001967,"262":-0.05538226291001967,"263":-0.05538226291001967,"267":-0.05538226291001967,"268":-0.05538226291001967,"270":-0.05538226291001967,"271":-0.05538226291001967,"272":-0.05538226291001967,"274":-0.05538226291001967,"277":-0.05538226291001967,"278":-0.05538226291001967,"279":-0.05538226291001967,"282":-0.05538226291001967,"284":-0.05538226291001967,"288":-0.05538226291001967,"289":-0.05538226291001967,"290":-0.05538226291001967,"291":-0.05538226291001967,"293":-0.05538226291001967,"294":-0.05538226291001967,"295":-0.05538226291001967,"296":-0.05538226291001967,"300":-0.05538226291001967,"301":-0.05538226291001967,"302":-0.05538226291001967,"304":-0.05538226291001967,"305":-0.05538226291001967},"Gender":{"1":0.2262134798148218,"2":-0.005397985414921244,"3":-0.15909035073990596},"Color1":{"1":-0.16644649662680866,"2":-0.10778966887394,"3":0.058939977884752234,"4":-0.27174581131504344,"5":0.20305807259865852,"6":0.037998438686126706,"7":0.3077106313062444},"Color2":{"0":-0.04316771919870198,"2":0.054439543741127305,"3":-0.028951216281773558,"4":-0.08393872961187333,"5":0.09249017631504254,"6":0.0366986181941017,"7":0.03415447050207123},"Color3":{"0":0.005336323805917794,"3":-0.059788550368345586,"4":-0.1988847839476753,"5":0.13727104977759472,"6":0.1043472079792574,"7":0.07344389641324235},"MaturitySize":{"1":-0.10770976480008215,"2":-0.15446835968596467,"3":0.05382702760959899,"4":0.2700762405364476},"FurLength":{"1":-0.24810890217736611,"2":-0.07587756742524089,"3":0.3857116132626034},"Vaccinated":{"1":-0.06447145295554871,"2":0.12015103195753128,"3":0.006045564658012782},"Dewormed":{"1":0.04685378490351886,"2":-0.0025167843269545197,"3":0.01738814308342928},"Sterilized":{"1":-0.11566829984658539,"2":0.23379865095403854,"3":-0.056405207447455384},"Health":{"1":0.391869248728523,"2":0.053683492025143185,"3":-0.38382759709367364},"State":{"41324":-0.29925605738732264,"41325":-0.1249632459221313,"41326":0.33119203766665345,"41327":-0.12327849980169932,"41330":-0.13546257787204696,"41332":-0.04147409844013659,"41335":0.15592093494947604,"41336":0.48860848545080715,"41345":0.026929486805134146,"41361":-0.12953461903162605,"41401":0.26101734789291975,"41342":-0.34797405065003634,"41367":-0.34797405065003634,"41415":-0.34797405065003634}}};
+const $=id=>document.getElementById(id);
+const opts=(el,a)=>a.forEach(([v,t])=>el.add(new Option(t,v)));
+opts($('Color1'),['Black','Brown','Golden','Yellow','Cream','Gray','White'].map((t,i)=>[i+1,t]));
+document.querySelectorAll('.yn').forEach(e=>opts(e,[[1,'Yes'],[2,'No'],[3,'Not sure']]));
+function breeds(){const b=$('Breed1');b.length=0;
+opts(b,$('Type').value==='1'?[[307,'Mixed breed'],[1,'Other / not listed']]:[[266,'Domestic short hair'],[265,'Domestic medium hair'],[264,'Domestic long hair'],[1,'Other / not listed']]);}
+$('Type').onchange=breeds;breeds();
+$('go').onclick=()=>{
+ const files=$('photos').files,name=$('name').value.trim(),desc=$('desc').value.trim();
+ const x={Breed2:0,Color2:0,Color3:0,PhotoAmt:files.length,HasPhoto:files.length?1:0,HasName:name?1:0,DescLength:desc.length};
+ ['Type','Breed1','Age','Gender','Color1','MaturitySize','FurLength','Vaccinated','Dewormed','Sterilized','Health','State','Quantity','Fee','VideoAmt'].forEach(k=>x[k]=Number($(k).value));
+ ['Age','Fee','VideoAmt'].forEach(k=>x[k]=Math.max(0,x[k]||0));x.Quantity=Math.max(1,x.Quantity||1);
+ x.LogAge=Math.log1p(x.Age);x.LogDesc=Math.log1p(x.DescLength);x.IsBaby=x.Age<=3?1:0;x.IsFree=x.Fee===0?1:0;
+ let z=M.intercept;
+ for(const[c,p]of Object.entries(M.num))z+=(x[c]-p.mean)/p.scale*p.weight;
+ for(const[c,d]of Object.entries(M.cat))z+=d[x[c]]||0;
+ const v=Math.round(100/(1+Math.exp(-z)));$('pct').textContent=v+'%';$('bar').style.width=v+'%';
+ const t=[];
+ if(!files.length)t.push('Add at least one clear photo. In past data, 28% of pets with no photo were adopted within 30 days, compared with about 48–54% of pets with photos.');
+ if(!name)t.push('Give your pet a name so people can remember them.');
+ if(!desc)t.push('Add a short description of personality and needs.');
+ if(!t.length)t.push('Your profile has a photo, a name and a description. Well done!');
+ $('tips').replaceChildren(...t.map(s=>Object.assign(document.createElement('li'),{textContent:s})));
+ $('title').textContent='Meet '+(name||'this pet');$('about').textContent=desc;
+ $('pic').hidden=!files.length;if(files.length)$('pic').src=URL.createObjectURL(files[0]);
+ $('thanks').textContent='';$('r').hidden=$('s').hidden=false;$('r').scrollIntoView({behavior:'smooth'});
+};
+$('share').onclick=()=>{
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+ g.fillStyle='#12595a';g.fillRect(0,0,1080,1350);g.fillStyle='#fff';g.fillRect(40,40,1000,1270);
+ g.fillStyle='#12343b';g.textAlign='center';g.font='bold 76px sans-serif';g.fillText($('title').textContent,540,160,940);
+ const im=$('pic');
+ if(!im.hidden&&im.naturalWidth){const s=Math.min(920/im.naturalWidth,720/im.naturalHeight),w=im.naturalWidth*s,q=im.naturalHeight*s;g.drawImage(im,540-w/2,210+(720-q)/2,w,q);}
+ g.font='36px sans-serif';let line='',y=1000;
+ for(const word of ($('about').textContent||'Looking for a loving home.').split(/\s+/)){
+  if(line&&g.measureText(line+' '+word).width>900){g.fillText(line,540,y,920);line=word;y+=48;if(y>1096)break;}else line=(line+' '+word).trim();}
+ g.fillText(y>1096?'…':line,540,y,920);
+ g.fillStyle='#f5b400';g.fillRect(140,1150,800,90);g.fillStyle='#12343b';g.font='bold 44px sans-serif';g.fillText('Sponsor me: food, vaccines, vet care',540,1210,760);
+ g.font='28px sans-serif';g.fillText('Demo card. No real payments are taken.',540,1285);
+ c.toBlob(async b=>{const f=new File([b],'sponsor-card.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]});}catch(e){}return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();});
+};
+$('pay').onclick=()=>$('thanks').textContent='Thank you! Demo sponsorship of RM'+$('amt').value+' recorded (not real money).';
+</script></body></html>
